@@ -63,7 +63,7 @@ button{background:var(--acc);border:none;color:#fff;padding:9px 18px;border-radi
 </section>
 <section id="demo">
 <h2>Live demo — warranty risk snapshot</h2>
-<p style="color:var(--mut)">Add an asset to see the scoring engine in action. Dates are evaluated against today.</p>
+<p style="color:var(--mut)">Fictional sample data. Status and risk scores illustrate this demo’s calculation and do not represent actual customer equipment or support coverage. Add an asset to explore the calculation. Dates are evaluated against today.</p>
 <div style="margin-top:14px">
 <input id="aName" placeholder="Asset (e.g. HPE 3PAR 8200)">
 <input id="aSite" placeholder="Site (e.g. DC São Paulo)">
@@ -94,7 +94,7 @@ button{background:var(--acc);border:none;color:#fff;padding:9px 18px;border-radi
 <a href="https://github.com/Zion-support/zion-ai-warranty-lifecycle">Source</a>
 </footer>
 <script>
-const seed=[["HPE 3PAR 8450","DC São Paulo","2027-03-15",3],["Dell PowerEdge R740","FGV Candelária","2026-10-02",3],["NetApp AFF A250","Mucuri Mill","2026-09-25",2],["Lenovo SR650","HQ Curitiba","2028-01-10",1]];
+const seed=[["HPE 3PAR 8450","Example Site A","2027-03-15",3],["Dell PowerEdge R740","Example Site B","2026-10-02",3],["NetApp AFF A250","Example Site C","2026-09-25",2],["Lenovo SR650","Example Site D","2028-01-10",1]];
 const tbody=document.querySelector('#tbl tbody');
 function days(d){return Math.ceil((new Date(d)-Date.now())/864e5)}
 function render(rows){tbody.innerHTML='';rows.forEach(r=>{const dd=days(r[2]);const st=dd<0?['Expired','bad']:dd<90?['Expiring soon','warn']:['Covered','ok'];const risk=Math.min(100,Math.round(r[3]*22+Math.max(0,120-Math.max(dd,0))*0.5+(dd<0?30:0)));const rc=risk>70?'bad':risk>40?'warn':'ok';tbody.innerHTML+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${dd}</td><td><span class="pill ${st[1]}">${st[0]}</span></td><td><span class="pill ${rc}">${risk}</span><div class="bar"><i style="width:${risk}%"></i></div></td></tr>`})}
